@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Station 4 - Temperature: Interactive Thermodynamics Lab for Grade 7 Science. Learn about heat, Kelvin scale, and thermometers.">
+    <title>Station 4: Temperature 🌡️ | Interactive Science Lab</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="cyber-background"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <main class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-badge">SCIENCE LAB • STATION 4</div>
+            <h1>Temperature <span class="emoji-bounce">🌡️</span></h1>
+            <p class="subtitle">Exploring how hot or cold an object is</p>
+        </header>
+
+        <!-- STATION INFO CARD -->
+        <section class="card info-card">
+            <div class="card-header">
+                <span class="icon">🔬</span>
+                <h2>What is Temperature?</h2>
+            </div>
+            <div class="card-body">
+                <p class="definition">
+                    <strong>Temperature</strong> is a measure of the average kinetic energy (movement speed) of the particles in an object. Simply put, it describes <span>how hot or cold</span> something is!
+                </p>
+                
+                <div class="si-box">
+                    <span class="si-label">SI Base Unit:</span>
+                    <span class="si-value">kelvin (K)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE UNIT EXPLORER -->
+        <section class="card unit-card">
+            <div class="card-header">
+                <span class="icon">🔄</span>
+                <h2>Unit Explorer</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Slide the bar to explore different units of temperature and see their scale!</p>
+                
+                <div class="slider-container">
+                    <input type="range" id="unit-slider" min="1" max="3" value="1" step="1">
+                    <div class="slider-labels">
+                        <span data-val="1" class="active">Celsius (°C)</span>
+                        <span data-val="2">Fahrenheit (°F)</span>
+                        <span data-val="3">Kelvin (K)</span>
+                    </div>
+                </div>
+
+                <div class="unit-display-box" id="unit-display">
+                    <div class="unit-value-wrap">
+                        <h3 id="unit-name">Celsius (°C)</h3>
+                        <p class="unit-math" id="unit-scale">Water freezes at 0°C, boils at 100°C</p>
+                    </div>
+                    <div class="unit-comparison">
+                        <span class="comparison-icon" id="unit-icon">❄️</span>
+                        <p id="unit-comparison-text">Standard laboratory metric unit used globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE THERMOMETER SIMULATOR -->
+        <section class="card simulator-card">
+            <div class="card-header">
+                <span class="icon">🎮</span>
+                <h2>"Match the Heat!" Simulator</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Select a target scenario, then adjust the Bunsen burner flame slider to heat or cool the beaker until the thermometer matches the target!</p>
+
+                <!-- Target selector buttons -->
+                <div class="object-selector">
+                    <button class="obj-btn active" data-temp="0">
+                        <span class="btn-icon">🧊</span> Freezing (0°C)
+                    </button>
+                    <button class="obj-btn" data-temp="21">
+                        <span class="btn-icon">🥤</span> Room Temp (21°C)
+                    </button>
+                    <button class="obj-btn" data-temp="37">
+                        <span class="btn-icon">🏃</span> Body Temp (37°C)
+                    </button>
+                    <button class="obj-btn" data-temp="100">
+                        <span class="btn-icon">🌋</span> Boiling (100°C)
+                    </button>
+                </div>
+
+                <!-- Simulation Viewport -->
+                <div class="sim-viewport">
+                    <div class="sim-stage" id="sim-stage">
+                        
+                        <!-- Beaker and Thermometer SVG -->
+                        <svg class="svg-thermo-lab" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Bunsen Burner Base & Stand -->
+                            <rect x="150" y="270" width="100" height="15" rx="3" fill="#334155" stroke="#1E293B" stroke-width="1.5"/>
+                            <rect x="193" y="230" width="14" height="40" fill="#64748B"/> <!-- Burner tube -->
+                            
+                            <!-- Bunsen Burner Flame (Animated/Toggled in JS) -->
+                            <!-- Flame can be orange/blue or hidden. We draw them here with IDs -->
+                            <!-- Orange Flame (Low Heat) -->
+                            <path id="flame-low" d="M 190 230 C 190 230, 200 185, 200 185 C 200 185, 210 230, 210 230 Z" fill="#F97316" opacity="0" stroke="#EA580C" stroke-width="1"/>
+                            <!-- Blue Flame (High Heat) -->
+                            <path id="flame-high" d="M 185 230 C 185 230, 200 160, 200 160 C 200 160, 215 230, 215 230 Z" fill="#3B82F6" opacity="0" stroke="#2563EB" stroke-width="1.5"/>
+                            <path id="flame-inner" d="M 192 230 C 192 230, 200 190, 200 190 C 200 190, 208 230, 208 230 Z" fill="#67E8F9" opacity="0"/>
+
+                            <!-- Tripod Stand holding beaker -->
+                            <line x1="120" y1="210" x2="280" y2="210" stroke="#475569" stroke-width="4"/> <!-- Top Ring -->
+                            <line x1="130" y1="210" x2="110" y2="285" stroke="#475569" stroke-width="3"/> <!-- Left Leg -->
+                            <line x1="270" y1="210" x2="290" y2="285" stroke="#475569" stroke-width="3"/> <!-- Right Leg -->
+
+                            <!-- Beaker Glass Outline (centered at x=200, y=90 to 210) -->
+                            <path d="M 140 100 L 140 210 C 140 212, 142 214, 144 214 L 256 214 C 258 214, 260 212, 260 210 L 260 100" fill="none" stroke="#E2E8F0" stroke-width="3.5" opacity="0.8"/>
+                            <path d="M 136 100 L 146 100 M 254 100 L 264 100" stroke="#E2E8F0" stroke-width="3.5" opacity="0.8"/> <!-- Beaker Flared Rim -->
+                            
+                            <!-- Beaker Liquid Area (Height y=140 to 212) -->
+                            <rect id="liquid-beaker" x="142" y="140" width="116" height="71" fill="rgba(6, 182, 212, 0.2)" rx="2"/>
+
+                            <!-- Ice Cubes Group (Visible when cold) -->
+                            <g id="ice-cubes" opacity="0">
+                                <rect x="155" y="130" width="18" height="18" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" transform="rotate(15 164 139)"/>
+                                <rect x="185" y="135" width="16" height="16" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" transform="rotate(-10 193 143)"/>
+                                <rect x="220" y="132" width="18" height="18" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" transform="rotate(25 229 141)"/>
+                            </g>
+
+                            <!-- Steam Curves (Visible when hot, animated in CSS) -->
+                            <g id="steam-waves" opacity="0" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" fill="none">
+                                <path class="steam-path path-1" d="M 160 120 Q 165 110, 160 100 T 160 80"/>
+                                <path class="steam-path path-2" d="M 200 120 Q 205 110, 200 100 T 200 80"/>
+                                <path class="steam-path path-3" d="M 240 120 Q 245 110, 240 100 T 240 80"/>
+                            </g>
+
+                            <!-- Boiling Bubbles Group (Visible when hot, animated in CSS) -->
+                            <g id="boiling-bubbles" opacity="0" fill="none" stroke="rgba(6, 182, 212, 0.6)" stroke-width="1">
+                                <circle class="bubble b-1" cx="160" cy="180" r="3"/>
+                                <circle class="bubble b-2" cx="185" cy="195" r="4"/>
+                                <circle class="bubble b-3" cx="210" cy="175" r="3"/>
+                                <circle class="bubble b-4" cx="235" cy="190" r="4"/>
+                                <circle class="bubble b-5" cx="170" cy="155" r="2"/>
+                                <circle class="bubble b-6" cx="220" cy="160" r="3"/>
+                            </g>
+
+                            <!-- Laboratory Thermometer (Pivoted and suspended vertically at x=200) -->
+                            <g id="thermometer-assembly">
+                                <!-- Glass stem background -->
+                                <rect x="195" y="30" width="10" height="210" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" opacity="0.95"/>
+                                <!-- Bulb at the bottom -->
+                                <circle cx="200" cy="240" r="10" fill="#EF4444" stroke="#94A3B8" stroke-width="1"/>
+                                
+                                <!-- Red indicator alcohol column inside the glass capillary -->
+                                <!-- 0°C is y=200. 100°C is y=60. Range is 140px (1.4px per °C) -->
+                                <line id="red-liquid-column" x1="200" y1="230" x2="200" y2="200" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+
+                                <!-- Scale Ticks next to capillary (drawn on the stem from y=46 to y=214) -->
+                                <g fill="none" stroke="#475569" stroke-width="0.75" opacity="0.7">
+                                    <!-- Major Marks every 20°C (ticks at y=60 (100°C), y=88 (80°C), y=116 (60°C), y=144 (40°C), y=172 (20°C), y=200 (0°C)) -->
+                                    <line x1="202" y1="60" x2="205" y2="60" stroke-width="1.5"/>
+                                    <line x1="202" y1="88" x2="205" y2="88" stroke-width="1"/>
+                                    <line x1="202" y1="116" x2="205" y2="116" stroke-width="1"/>
+                                    <line x1="202" y1="144" x2="205" y2="144" stroke-width="1"/>
+                                    <line x1="202" y1="172" x2="205" y2="172" stroke-width="1"/>
+                                    <line x1="202" y1="200" x2="205" y2="200" stroke-width="1.5"/>
+                                    <line x1="202" y1="214" x2="205" y2="214" stroke-width="1"/> <!-- -10°C -->
+
+                                    <!-- Minor intermediate ticks (5°C and 10°C lines) can be added or simplified -->
+                                </g>
+
+                                <!-- Scale Numbers -->
+                                <g fill="#475569" font-family="'Outfit', sans-serif" font-size="7" font-weight="bold" text-anchor="start">
+                                    <text x="208" y="63">100°C</text>
+                                    <text x="208" y="91">80</text>
+                                    <text x="208" y="119">60</text>
+                                    <text x="208" y="147">40</text>
+                                    <text x="208" y="175">20</text>
+                                    <text x="208" y="203">0°C</text>
+                                    <text x="208" y="217">-10</text>
+                                </g>
+                            </g>
+                        </svg>
+
+                    </div>
+                </div>
+
+                <!-- Controls and Readings -->
+                <div class="sim-controls">
+                    <!-- Bunsen Burner Heat Slider -->
+                    <div class="slider-control-wrap">
+                        <label for="t-slider">Adjust Bunsen Burner Heat Level:</label>
+                        <input type="range" id="t-slider" min="-10" max="110" value="20" step="1">
+                    </div>
+
+                    <!-- Readings and Feedback Grid -->
+                    <div class="result-display-grid">
+                        <div class="result-box">
+                            <span class="res-title">Thermometer Reading:</span>
+                            <span class="res-val" id="temp-read">20.0 °C</span>
+                        </div>
+                        <div class="result-box">
+                            <span class="res-title">Target Temperature:</span>
+                            <span class="res-val" id="target-temp-read">0.0 °C</span>
+                        </div>
+                        <div class="result-box" id="matching-status-box">
+                            <span class="res-title">Status:</span>
+                            <span class="res-val" id="match-status">Adjust the burner to match heat!</span>
+                        </div>
+                    </div>
+
+                    <button class="verify-btn" id="btn-check-temp">Check Beaker Temperature</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEASURING TOOLS CATALOG -->
+        <section class="card tools-card">
+            <div class="card-header">
+                <span class="icon">🛠️</span>
+                <h2>Measuring Tools Catalog</h2>
+            </div>
+            <div class="card-body">
+                <p class="instruction-text">Tap on a tool to see what it measures best and its scientific use.</p>
+                
+                <div class="tools-grid">
+                    <!-- Laboratory Thermometer -->
+                    <div class="tool-card active" data-tool="laboratory">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">Glass Tube 🌡️</span>
+                            <h3>Laboratory Thermometer</h3>
+                        </div>
+                        <p class="tool-desc">Long glass stem containing dyed red alcohol. Safely suspended inside chemical liquids for physical experiments.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> -10°C to 110°C</span>
+                            <span><strong>Precision:</strong> 1°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Digital Thermometer -->
+                    <div class="tool-card" data-tool="digital">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">Digital Probe 🎛️</span>
+                            <h3>Digital Thermometer</h3>
+                        </div>
+                        <p class="tool-desc">Features a metal thermistor probe connected to a digital screen. Quick readings, common for food or body heat.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> -50°C to 300°C</span>
+                            <span><strong>Precision:</strong> 0.1°C</span>
+                        </div>
+                    </div>
+
+                    <!-- Infrared Thermometer -->
+                    <div class="tool-card" data-tool="infrared">
+                        <div class="tool-card-head">
+                            <span class="tool-emoji">IR Gun 🔫</span>
+                            <h3>Infrared Thermometer</h3>
+                        </div>
+                        <p class="tool-desc">Handheld thermal gun. Projects an IR beam to read the surface temperature from a distance without touching the object.</p>
+                        <div class="tool-specs">
+                            <span><strong>Range:</strong> -30°C to 500+°C</span>
+                            <span><strong>Precision:</strong> 0.1°C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHALLENGE LAB -->
+        <section class="card quiz-card">
+            <div class="card-header">
+                <span class="icon">🏆</span>
+                <h2>Challenge Lab</h2>
+            </div>
+            <div class="card-body">
+                <div class="question-container">
+                    <span class="question-tag">CHALLENGE QUESTION</span>
+                    <h3>Why should a laboratory thermometer not touch the bottom of the beaker while measuring?</h3>
+                    <p class="question-hint">Hint: Think about where the beaker sits when it is being heated by a burner or a hot plate!</p>
+                </div>
+
+                <div class="quiz-options">
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">The glass bulb will react chemically with the beaker bottom.</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="true">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">The bottom is in direct contact with the heat source, making the reading falsely high instead of measuring the average liquid.</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">The pressure of the thermometer resting on the bottom will crack the beaker glass.</span>
+                    </button>
+                    <button class="quiz-option-btn" data-correct="false">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Touching the bottom absorbs cold energy from the metal tripod.</span>
+                    </button>
+                </div>
+
+                <!-- Feedback Area -->
+                <div class="quiz-feedback-box hidden" id="quiz-feedback">
+                    <span class="feedback-status" id="feedback-icon">🎉</span>
+                    <div class="feedback-text-wrap">
+                        <h4 id="feedback-title">Correct Answer!</h4>
+                        <p id="feedback-desc">Because the bottom of the beaker rests directly on the hot plate or metal mesh stand above the flame, the glass base becomes much hotter than the fluid. Suspending the thermometer bulb in the middle of the liquid ensures you measure only the liquid's temperature, avoiding conduction error!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Station 4 – Temperature • Designed for Grade 7 Science Lab</p>
+        </footer>
+    </main>
+
+    <!-- Confetti effects container -->
+    <div id="confetti-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
